@@ -1,11 +1,8 @@
-tap "superradcompany/tap", trusted: true
-
 brew "mole"
 brew "docker"
 brew "docker-compose"
 brew "docker-buildx"
 brew "podman"
-brew "superradcompany/tap/microsandbox"
 brew "defaultbrowser"
 
 # Casks that update themselves are greedy, so brew bundle upgrades them too.
