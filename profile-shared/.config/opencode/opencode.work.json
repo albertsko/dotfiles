@@ -2,6 +2,17 @@
   "$schema": "https://opencode.ai/config.json",
   "plugins": ["-opencode.prompt.*", "opencode.prompt.identity"],
   "instructions": ["~/.agents/AGENTS.md"],
+  "experimental": {
+    "subagent_depth": 2
+  },
+  // Built-in `general` denies `subagent`. Allow it so nesting can use the depth above.
+  "agents": {
+    "general": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
   "mcp": {
     "servers": {
       "atlassian": {

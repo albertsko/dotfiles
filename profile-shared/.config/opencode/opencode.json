@@ -12,6 +12,17 @@
     "context-mode"
   ],
   "instructions": ["~/.agents/AGENTS.md"],
+  "experimental": {
+    "subagent_depth": 2
+  },
+  // Built-in `general` denies `subagent`. Allow it so nesting can use the depth above.
+  "agents": {
+    "general": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
   "mcp": {
     "servers": {
       "chrome-devtools": {
