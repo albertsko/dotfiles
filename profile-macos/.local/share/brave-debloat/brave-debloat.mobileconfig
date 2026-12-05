@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.brave.Browser</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>BraveAIChatEnabled</key>
+								<false/>
+								<key>BraveNewsDisabled</key>
+								<true/>
+								<key>BraveP3AEnabled</key>
+								<false/>
+								<key>BraveRewardsDisabled</key>
+								<true/>
+								<key>BraveStatsPingEnabled</key>
+								<false/>
+								<key>BraveTalkDisabled</key>
+								<true/>
+								<key>BraveVPNDisabled</key>
+								<true/>
+								<key>BraveWalletDisabled</key>
+								<true/>
+								<key>BraveWebDiscoveryEnabled</key>
+								<false/>
+								<key>MetricsReportingEnabled</key>
+								<false/>
+								<key>PromotionsEnabled</key>
+								<false/>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Brave policies</string>
+			<key>PayloadIdentifier</key>
+			<string>local.dotfiles.brave-debloat.policies</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>ACF56ECF-27E0-4015-8779-9B148C354635</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Disables Brave Rewards, Wallet, VPN, Leo, News, Talk, promotions, and telemetry.</string>
+	<key>PayloadDisplayName</key>
+	<string>Brave Debloat</string>
+	<key>PayloadIdentifier</key>
+	<string>local.dotfiles.brave-debloat</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>User</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>504A0DA3-7E4A-4245-9DA9-2F6B0807248F</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
