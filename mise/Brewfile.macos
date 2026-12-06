@@ -14,6 +14,7 @@ cask "zed", greedy: true
 cask "obsidian", greedy: true
 cask "screen-studio", greedy: true
 cask "karabiner-elements", greedy: true
+cask "t3-code@nightly", greedy: true
 
 cask "sf-symbols", greedy: true
 cask "font-sf-mono"
