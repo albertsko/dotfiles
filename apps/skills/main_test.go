@@ -48,7 +48,7 @@ func TestLoadSkills(t *testing.T) {
 	localRoot := filepath.Join(a.repoRoot, "skills")
 	writeTestFile(t, filepath.Join(localRoot, "zeta", "SKILL.md"))
 	writeTestFile(t, filepath.Join(localRoot, "alpha", "SKILL.md"))
-	remoteDir := filepath.Join(a.cacheDir, "superpowers", "skills", "alpha")
+	remoteDir := filepath.Join(a.cacheDir, "mattpocock", "skills", "alpha")
 	writeTestFile(t, filepath.Join(remoteDir, "SKILL.md"))
 
 	got, err := a.loadSkills()
@@ -58,10 +58,53 @@ func TestLoadSkills(t *testing.T) {
 	want := []skill{
 		{linkName: "local-alpha", sourceDir: filepath.Join(localRoot, "alpha"), label: "local:alpha"},
 		{linkName: "local-zeta", sourceDir: filepath.Join(localRoot, "zeta"), label: "local:zeta"},
-		{linkName: "superpowers-alpha", sourceDir: remoteDir, label: "superpowers:alpha"},
+		{linkName: "mattpocock-alpha", sourceDir: remoteDir, label: "mattpocock:alpha"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("loadSkills() = %#v, want %#v", got, want)
+	}
+}
+
+func TestLoadSkillsUsesRemoteSkillDirs(t *testing.T) {
+	saved := remotes
+	t.Cleanup(func() { remotes = saved })
+	remotes = map[string]remote{"vendor": {dirs: []string{"kit/skills", "stack/skills"}}}
+
+	a := &app{repoRoot: t.TempDir(), cacheDir: t.TempDir()}
+	repo := filepath.Join(a.cacheDir, "vendor")
+	for _, path := range []string{
+		"kit/skills/alpha/SKILL.md",
+		"stack/skills/beta/SKILL.md",
+		"skills/default-ignored/SKILL.md",
+		"other/skills/outside-ignored/SKILL.md",
+	} {
+		writeTestFile(t, filepath.Join(repo, path))
+	}
+
+	got, err := a.loadSkills()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []skill{
+		{linkName: "vendor-alpha", sourceDir: filepath.Join(repo, "kit", "skills", "alpha"), label: "vendor:alpha"},
+		{linkName: "vendor-beta", sourceDir: filepath.Join(repo, "stack", "skills", "beta"), label: "vendor:beta"},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("loadSkills() = %#v, want %#v", got, want)
+	}
+}
+
+func TestLoadSkillsRejectsMissingRemoteSkillDir(t *testing.T) {
+	saved := remotes
+	t.Cleanup(func() { remotes = saved })
+	remotes = map[string]remote{"vendor": {dirs: []string{"renamed/skills"}}}
+
+	a := &app{repoRoot: t.TempDir(), cacheDir: t.TempDir()}
+	writeTestFile(t, filepath.Join(a.cacheDir, "vendor", "skills", "alpha", "SKILL.md"))
+
+	_, err := a.loadSkills()
+	if err == nil || !strings.Contains(err.Error(), "missing skill folder renamed/skills") {
+		t.Fatalf("loadSkills() error = %v, want missing skill folder error", err)
 	}
 }
 

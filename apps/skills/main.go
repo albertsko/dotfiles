@@ -4,18 +4,36 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
 	"charm.land/huh/v2"
 )
 
-var remotes = map[string]string{
-	"mattpocock":  "https://github.com/mattpocock/skills",
-	"superpowers": "https://github.com/obra/superpowers",
+type remote struct {
+	url  string
+	dirs []string // skill folders inside the repo, "skills" when empty
+}
+
+var remotes = map[string]remote{
+	"cloudflare":   {url: "https://github.com/cloudflare/oxlint-config"},
+	"cursor":       {url: "https://github.com/cursor/plugins", dirs: []string{"cursor-team-kit/skills", "pstack/skills"}},
+	"emilkowalski": {url: "https://github.com/emilkowalski/skills"},
+	"impeccable":   {url: "https://github.com/pbakaus/impeccable", dirs: []string{"plugin/skills"}},
+	"jakubkrehel":  {url: "https://github.com/jakubkrehel/skills"},
+	"mattpocock":   {url: "https://github.com/mattpocock/skills"},
+}
+
+func (r remote) skillDirs() []string {
+	if len(r.dirs) == 0 {
+		return []string{"skills"}
+	}
+	return r.dirs
 }
 
 var targetPaths = []string{".agents/skills", ".claude/skills", ".codex/skills"}
@@ -108,8 +126,8 @@ func (a *app) run() error {
 }
 
 func (a *app) syncRepositories() error {
-	for name, url := range remotes {
-		if err := syncRepository(url, filepath.Join(a.cacheDir, name)); err != nil {
+	for name, r := range remotes {
+		if err := syncRepository(r.url, filepath.Join(a.cacheDir, name)); err != nil {
 			return err
 		}
 	}
@@ -153,12 +171,18 @@ func (a *app) loadSkills() ([]skill, error) {
 		return nil, err
 	}
 	skills = append(skills, private...)
-	for name := range remotes {
-		remote, err := findSkills(filepath.Join(a.cacheDir, name, "skills"), name)
-		if err != nil {
-			return nil, err
+	for _, name := range slices.Sorted(maps.Keys(remotes)) {
+		repo := filepath.Join(a.cacheDir, name)
+		for _, dir := range remotes[name].skillDirs() {
+			if err := requireSkillDir(repo, dir); err != nil {
+				return nil, err
+			}
+			found, err := findSkills(filepath.Join(repo, dir), name)
+			if err != nil {
+				return nil, err
+			}
+			skills = append(skills, found...)
 		}
-		skills = append(skills, remote...)
 	}
 	owners := make(map[string]string)
 	for _, skill := range skills {
@@ -169,6 +193,18 @@ func (a *app) loadSkills() ([]skill, error) {
 	}
 	sort.Slice(skills, func(i, j int) bool { return skills[i].label < skills[j].label })
 	return skills, nil
+}
+
+// requireSkillDir fails when a cloned remote lacks a listed folder, so an upstream rename is not silent.
+func requireSkillDir(repo, dir string) error {
+	if _, err := os.Stat(repo); errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	_, err := os.Stat(filepath.Join(repo, dir))
+	if errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("remote %s: missing skill folder %s", filepath.Base(repo), dir)
+	}
+	return err
 }
 
 func findSkills(root, source string) ([]skill, error) {
