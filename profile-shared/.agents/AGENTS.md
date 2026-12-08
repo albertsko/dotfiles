@@ -71,7 +71,12 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 
 ## Repository and Code Work
 
-- Before reviewing against a base branch, fetch when a remote exists. Default to `main`, or `master` when `main` does not exist. Compare the working tree against the merge base of `HEAD` and the base branch's upstream, falling back to `origin/<base>`, then the local base branch. Include staged and unstaged changes. List untracked files separately with `git status --short`.
+- For repository reviews against a base branch follow:
+  1. Fetch when a remote exists.
+  2. Use the requested base branch, otherwise `main`, or `master` when `main` does not exist.
+  3. Resolve the base branch's upstream, falling back to `origin/<base>`, then the local base branch.
+  4. Find the merge base of `HEAD` and the resolved base. Compare the working tree against that merge base, including staged and unstaged changes.
+  5. List untracked files separately with `git status --short`.
 - Commit only when requested.
 - Use Python for calculations, data processing, or automation when it offers a clear advantage over direct tools. Run Python through `uv run`.
 - Run shell commands through GNU `timeout`.
