@@ -84,7 +84,7 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 ### Code Preferences
 
 - Keep control flow flat with guard clauses and early returns.
-- Keep related statements together. Separate logical steps with blank lines.
+- Group statements that perform the same logical step. Separate logical steps with blank lines.
 - Add comments when a maintainer could otherwise misread or wrongly change the code.
 - Prefer comment sentence on one line. Put short comments about a single line at the end of that line when they fit the line-length limit.
 - Test correctness, behavior, and important edge cases so tests survive refactoring.
