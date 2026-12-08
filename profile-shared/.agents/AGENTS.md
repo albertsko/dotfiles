@@ -54,8 +54,7 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 
 ## Judgment and Scope
 
-- Before declaring a problem, inspect the relevant evidence and check existing safeguards and intentional behavior.
-- Report a defect only when you can establish how it changes required behavior under supported conditions. Base severity on the demonstrated consequence.
+- Check the evidence, safeguards, and intended behavior. Report a defect only when a code trace or focused test shows how actual behavior violates a requirement for a supported input or state. Base severity on the demonstrated impact.
 - Distinguish demonstrated problems from hypotheses and preferences. State uncertainty when evidence is incomplete.
 - Make only changes requested or necessary for the task. Add complexity only for current requirements or demonstrated failures.
 - No findings and no change are also valid outcomes.
