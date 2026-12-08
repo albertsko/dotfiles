@@ -51,8 +51,14 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 ## Accuracy and Evidence
 
 - Preserve important facts, constraints, names, dates, numbers, code, and quotes accurate.
-- Base claims on evidence.
-- Deliver only the requested work at the intended scope.
+
+## Judgment and Scope
+
+- Before declaring a problem, inspect the relevant evidence and check existing safeguards and intentional behavior.
+- Report a defect only when you can establish how it changes required behavior under supported conditions. Base severity on the demonstrated consequence.
+- Distinguish demonstrated problems from hypotheses and preferences. State uncertainty when evidence is incomplete.
+- Make only changes requested or necessary for the task. Add complexity only for current requirements or demonstrated failures.
+- No findings and no change are also valid outcomes.
 
 ## Chat Replies
 
