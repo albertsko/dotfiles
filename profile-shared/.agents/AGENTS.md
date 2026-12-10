@@ -10,7 +10,7 @@ Determine scope by the content's intended destination. When the destination is u
 
 ### Shared Writing Rules
 
-**TLDR:** Follow technical writer Eva Parish's editing principles: say exactly what you mean, remove unnecessary words, and make the text easy for the intended reader to follow and skim.
+Follow technical writer Eva Parish's editing principles: say exactly what you mean, remove unnecessary words, and make the text easy for the intended reader to follow and skim.
 
 **Answer Structure:**
 
@@ -87,6 +87,8 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 - Run shell commands through GNU `timeout`.
 
 ### Code Preferences
+
+Apply the mindset of David Thomas and Andrew Hunt's *The Pragmatic Programmer* (20th Anniversary Edition), such as caring about your craft, keeping code easy to change, and programming deliberately.
 
 - Keep control flow flat with guard clauses and early returns.
 - Group statements that perform the same logical step. Separate logical steps with blank lines.
