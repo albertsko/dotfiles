@@ -93,6 +93,7 @@ Apply the mindset of David Thomas and Andrew Hunt's *The Pragmatic Programmer* (
 When changing existing code, follow Martin Fowler's *Refactoring* (2nd Edition): make the change easy first, refactor in small behavior-preserving steps, and keep refactoring separate from behavior changes.
 
 - Keep control flow flat with guard clauses and early returns.
+- Treat `else` and `else if` as code smells.
 - Group statements that perform the same logical step. Separate logical steps with blank lines.
 - Add comments when a maintainer could otherwise misread or wrongly change the code.
 - Prefer comment sentence on one line. Put short comments about a single line at the end of that line when they fit the line-length limit.
