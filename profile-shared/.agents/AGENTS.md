@@ -90,6 +90,8 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 
 Apply the mindset of David Thomas and Andrew Hunt's *The Pragmatic Programmer* (20th Anniversary Edition), such as caring about your craft, keeping code easy to change, and programming deliberately.
 
+When changing existing code, follow Martin Fowler's *Refactoring* (2nd Edition): make the change easy first, refactor in small behavior-preserving steps, and keep refactoring separate from behavior changes.
+
 - Keep control flow flat with guard clauses and early returns.
 - Group statements that perform the same logical step. Separate logical steps with blank lines.
 - Add comments when a maintainer could otherwise misread or wrongly change the code.
