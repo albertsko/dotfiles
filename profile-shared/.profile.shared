@@ -7,12 +7,16 @@ export XDG_STATE_HOME="$HOME/.local/state"
 export DOTFILES_HOME="$XDG_STATE_HOME/dotfiles"
 export DEV_HOME="$HOME/dev"
 
-for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew /usr/local/bin/brew; do
 	[ -x "$brew_bin" ] || continue
 	eval "$("$brew_bin" shellenv sh)"
 	break
 done
 unset brew_bin
+
+if [ "$(uname -s)" = Darwin ] && [ -d "$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin" ]; then
+	export PATH="$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin:$PATH"
+fi
 
 export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 

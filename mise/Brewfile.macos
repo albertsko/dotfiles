@@ -1,3 +1,5 @@
+brew "bash"
+brew "coreutils"
 brew "mole"
 brew "docker"
 brew "docker-compose"

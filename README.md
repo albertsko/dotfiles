@@ -16,6 +16,12 @@
   if [ ! -f ~/.config/mise/miserc.local.toml ]; then
     printf 'env = ["macos", "desktop"]\n' >~/.config/mise/miserc.local.toml
   fi
+
+  # Register Homebrew Bash as the login shell. Interactive sessions start Fish.
+  brew_bash="$(brew --prefix)/bin/bash"
+  "$brew_bash" -lc 'test -x "$DOTFILES_HOME/apps/run.sh" && command -v fish'
+  grep -Fxq "$brew_bash" /etc/shells || printf '%s\n' "$brew_bash" | sudo tee -a /etc/shells
+  chsh -s "$brew_bash"
 )
 
 # Install ubuntu:

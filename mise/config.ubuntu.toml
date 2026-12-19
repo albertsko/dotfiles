@@ -3,10 +3,6 @@
 codex = "latest"
 claude = "latest"
 
-[dotfile_groups.ubuntu]
-root = "profile-ubuntu"
-manifest = "git"
-
 # Ubuntu ships real ~/.profile and ~/.bashrc files, and a group refuses to replace a real file with a link.
 [bootstrap.hooks.pre-dotfiles]
 run = 'for f in .profile .bashrc; do [ -f ~/"$f" ] && [ ! -L ~/"$f" ] && mv ~/"$f" ~/"$f.bak"; done; true'

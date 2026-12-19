@@ -85,6 +85,9 @@ These rules apply to code, code comments, test names and descriptions, commits, 
 - Commit only when requested.
 - Use Python for calculations, data processing, or automation when it offers a clear advantage over direct tools. Run Python through `uv run`.
 - Run shell commands through GNU `timeout`.
+- Use GNU `parallel` to run independent shell commands concurrently when it saves time.
+- For long-running commands, redirect output to a temporary log file and periodically inspect it for progress and errors. Read only relevant excerpts into context.
+- Preserve command failures in shell pipelines with `set -o pipefail`.
 
 ### Code Preferences
 

@@ -93,7 +93,7 @@ path = ["ListViewSettings", "columns", "name", "ascending"]
 value = true
 
 [bootstrap.macos.launchd.agents.gdrive]
-program = "/bin/zsh"
+program = "/bin/bash"
 args = ["-lc", "exec \"$DOTFILES_HOME/apps/run.sh\" gdrive service"]
 run_at_load = true
 start_interval = 300

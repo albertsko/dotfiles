@@ -1,4 +1,5 @@
 brew "wget"
+brew "parallel"
 brew "jq"
 brew "ripgrep"
 brew "gh"
