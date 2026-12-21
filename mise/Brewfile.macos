@@ -13,7 +13,6 @@ cask "iina", greedy: true
 cask "foobar2000"
 cask "zed", greedy: true
 cask "obsidian", greedy: true
-cask "screen-studio", greedy: true
 cask "karabiner-elements", greedy: true
 cask "t3-code@nightly", greedy: true
 
